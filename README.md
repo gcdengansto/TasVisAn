@@ -32,7 +32,8 @@ Run the GUI, Go to terminal:
 >>tasvisan.gui.TASDataBrowser.main()
 >>
 ```
-On linux like Ubuntu and Linuxmint, if you have warning like this:
+
+On linux systems like Ubuntu and Linuxmint, if you have warnings like this:
 ```bash
 QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-user'libGL error: glx: failed to create dri3 screenlibGL error: failed to load driver: virtio_gpu python
 ```
@@ -54,7 +55,7 @@ then run
 ```bash
 source ~/.bashrc
 ```
-Then, you can rerun the GUI interface in python again.
+Then, the warning will not show up.
 
 
 ## 🎯 Features
