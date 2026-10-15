@@ -1,0 +1,16 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+.venv-docs/
+venv/
+
+# Local documentation build output
+docs/_build/
+
+# Packaging artifacts
+build/
+dist/
+*.egg-info/

@@ -1,0 +1,4 @@
+-e ..
+sphinx
+myst-parser
+furo
