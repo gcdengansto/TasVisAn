@@ -26,7 +26,8 @@ def descend_obj(obj, sep='\t'):
     allmotornames= ['Pt.',  's1', 's2', 'qm', 'qh', 'qk', 'ql', 'ei', 'vei', 'ef', 'en', 'time', 'bm1_counts', 'bm2_counts', 'dummy_motor',
                     'VS_left', 'VS_right', 'ps_right', 'ps_left', 'ps_top', 'ps_bottom', 'pa_right', 'pa_left', 'pa_top', 'pa_bottom', 
                     'm1', 'm2', 'mtilt', 'mtrans',  'sgl', 'sgu', 'stl', 'stu', 'a1', 'a2', 'atrans', 'atilt', 'ahfocus', 'avfocus', 
-                    'pghf', 'pgvf', 'cuhf', 'cuvf','sensorValueA','sensorValueB','sensorValueC','sensorValueD','setpoint1','setpoint2']
+                    'pghf', 'pgvf', 'cuhf', 'cuvf','sensorValueA','sensorValueB','sensorValueC','sensorValueD',
+                    'setpoint1','setpoint2','setpoint3','setpoint4']
     if isinstance(obj, (h5py.Group, h5py.File)):
         for key in obj.keys():
             #print(key)

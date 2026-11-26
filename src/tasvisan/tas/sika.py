@@ -352,7 +352,7 @@ class Sika(TasData):
         return dflist
 
 
-    def export_scanlist(self, path='', datafromto=None, outputfile=''):
+    def export_scanlist(self, path='', datafromto=None, outputfile='', progress_callback=None):
         # export the scan list from sika
         # path is the Datafiles folder
         # datafromto is a list with two elements, integers
@@ -402,20 +402,23 @@ class Sika(TasData):
             scanno_list.append(int(fileno))
             try:
                 with fullpath.open() as f:
-                    totallines = list(f)                          #read the lines in the file f, initialize a list
                     cmd = ""
                     title = ""
-                    for index, line in enumerate (totallines):
+                    for line in f:
                         if (line.find("# command =") != -1):
-                            cmd = line[11:-1]
+                            cmd = line[11:].rstrip("\r\n")
                         if (line.find("# scan_title =")!= -1):
-                            title = line[14:-1]
+                            title = line[14:].rstrip("\r\n")
+                        if cmd and title:
+                            break
                     command_list.append(cmd if cmd else "no-file")
                     scantitle_list.append(title if title else "no-file")
             except (IOError, FileNotFoundError) as e:
                 print(f"Couldn't open file {fullpath}: {e}")
                 command_list.append("no-file")
                 scantitle_list.append("no-file")
+            if progress_callback is not None:
+                progress_callback(fileindex + 1, len(filenolist))
 
         scan_dict ={"scanno": scanno_list, "command": command_list, "scantitle": scantitle_list}
         scanlist=pd.DataFrame(scan_dict)

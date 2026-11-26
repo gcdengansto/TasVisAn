@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 import pandas as pd
 import numpy as np
 
@@ -15,7 +16,7 @@ from .validator import TaipanCommandValidator
 from ..base import TasData
 from ..utils.toolfunc import (AnglesToQhkl, strisfloat, strisint, ni_s2_residual, ni_s2_residual_30p5meV, 
                 gaussian_residual, lorentzian_residual, fit_peak, angle2, SqwDemo, PrefDemo, SelFormFactor, PrefPhononDemo)
-from ..utils.toolfunc import descend_obj, h5dump
+from ..utils.toolfunc import descend_obj
 
 
 
@@ -213,23 +214,19 @@ class Taipan(TasData):
                 df.drop(columns ='en', inplace=True)
                 unique_taipan_column_names.remove('en')
             
-            # Define both possible sets of temperature column names
-            T1_temp_cols = ['T1_Sensor1', 'T1_Sensor2', 'T1_Sensor3', 'T1_Sensor4']
-            T2_temp_cols = ['T2_Sensor1', 'T2_Sensor2', 'T2_Sensor3', 'T2_Sensor4']
-
-            # Confirm which set exists in the actual data columns
-            if all(col in taipan_column_names for col in T1_temp_cols):
-                actual_temp_cols = T1_temp_cols
-            elif all(col in taipan_column_names for col in T2_temp_cols):
-                actual_temp_cols = T2_temp_cols
-            else:
-                raise ValueError("Neither T1_sensors nor T2_sensors temperature sensor columns found in data file.")
-
-            taipan_motorname_list = ['h', 'k', 'l', 'e'] + actual_temp_cols
-            stdtas_motorname_list = ['qh', 'qk', 'ql', 'en', 'tempVTI', 'tempSAMP', 'tempSAMP_h1', 'tempSAMP_h2']
-
-            # Create a mapping from old to new
-            replace_map = dict(zip(taipan_motorname_list, stdtas_motorname_list))
+            replace_map = {'h': 'qh', 'k': 'qk', 'l': 'ql', 'e': 'en'}
+            temperature_column_map = {
+                'Sensor1': 'tempVTI',
+                'Sensor2': 'tempSAMP',
+                'Sensor3': 'tempSAMP_h1',
+                'Sensor4': 'tempSAMP_h2',
+            }
+            for sensor_name, standard_name in temperature_column_map.items():
+                for sensor_type in ('T1_', 'T2_'):
+                    column_name = sensor_type + sensor_name
+                    if column_name in taipan_column_names:
+                        replace_map[column_name] = standard_name
+                        break
 
             # change into standard column names
             #print(df.columns)
@@ -250,96 +247,358 @@ class Taipan(TasData):
         return df  
 
 
-    def taipan_hdf_to_pd(self, path='', scanno = 90000):
-        #This function has been tested.
-        ppath=Path(path)
+    def taipan_hdf_to_pd(self, path='', scanno=90000):
+        """Read a Taipan ``TPN*.nx.hdf`` scan into a DataFrame.
 
-        if not ppath.is_dir():
-            print("Error: wrong path!")
-            return
-        if isinstance(scanno, str):
-            filename = scanno
+        ``scanno`` may be an integer/string scan number (5 or 6 digits) or
+        its filename token (one or two leading zeroes plus six digits).
+        """
+        directory = Path(path).expanduser()
+        if not directory.is_dir():
+            raise NotADirectoryError("Taipan HDF directory does not exist: {}".format(directory))
+
+        if isinstance(scanno, (int, np.integer)) and not isinstance(scanno, (bool, np.bool_)):
+            scan_token = str(int(scanno))
+        elif isinstance(scanno, str):
+            scan_token = scanno.strip()
         else:
-            filename = str(scanno)
+            raise ValueError("Scan number must be an integer or digit string.")
 
-        if len(filename) == 5:
-            filename = '00'+filename
-            #print(filename)
-        elif len(filename) == 6:
-            filename = '0'+filename
-        elif len(filename) >= 7:
-            filename = filename
+        if not scan_token.isdigit():
+            raise ValueError("Scan number must contain digits only.")
+        if len(scan_token) == 5:
+            scan_token = "00" + scan_token
+        elif len(scan_token) == 6:
+            scan_token = "0" + scan_token
+        elif not (
+            (len(scan_token) == 7 and scan_token.startswith("0"))
+            or (len(scan_token) == 8 and scan_token.startswith("00"))
+        ):
+            raise ValueError(
+                "Scan number must be 5 or 6 digits, or a zero-padded 7/8-digit HDF token."
+            )
+
+        fullpath = directory / "TPN{}{}".format(scan_token, ".nx.hdf")
+        if not fullpath.is_file():
+            raise FileNotFoundError("Taipan HDF scan file does not exist: {}".format(fullpath))
+
+        columns = {}
+        scan_axis = None
+        with h5py.File(str(fullpath), "r") as file:
+            title_dataset = file.get("/entry1/experiment/title")
+            if title_dataset is None:
+                raise ValueError("HDF file is missing /entry1/experiment/title: {}".format(fullpath))
+            title_values = np.asarray(title_dataset[()]).reshape(-1)
+            if not len(title_values):
+                title = "no title"
+            else:
+                title = title_values[0]
+                if isinstance(title, (bytes, np.bytes_)):
+                    title = title.decode("utf-8", errors="replace")
+                elif not isinstance(title, str):
+                    title = str(title)
+
+            dataset_paths, column_names = descend_obj(file)
+            for dataset_path, column_name in zip(dataset_paths, column_names):
+                values = np.asarray(file[dataset_path])
+                if "data" in dataset_path:
+                    if (
+                        values.ndim == 1
+                        and len(values) >= 2
+                        and np.issubdtype(values.dtype, np.number)
+                        and np.abs(values[0] - values[-1]) / (len(values) - 1) > 0.0006
+                    ):
+                        scan_axis = column_name
+                    continue
+
+                if values.ndim != 1:
+                    raise ValueError(
+                        "Expected one-dimensional HDF data for '{}', got shape {}.".format(
+                            dataset_path, values.shape
+                        )
+                    )
+                if column_name in columns:
+                    raise ValueError(
+                        "HDF file contains more than one dataset for column '{}': {}".format(
+                            column_name, fullpath
+                        )
+                    )
+                columns[column_name] = pd.Series(values)
+
+        if not columns:
+            raise ValueError("HDF file contains no usable scan columns: {}".format(fullpath))
+
+        data = pd.DataFrame(columns)
+        column_renames = {
+            "VS_left": "vs_left",
+            "VS_right": "vs_right",
+            "sensorValueA": "tempVTI",
+            "sensorValueB": "tempSAMP",
+            "sensorValueC": "tempSAMP_h1",
+            "sensorValueD": "tempSAMP_h2",
+            "setpoint1": "tempSP1",
+            "setpoint2": "tempSP2",
+        }
+        if "bm1_counts" in data and "bm2_counts" in data:
+            column_renames.update({"bm1_counts": "monitor", "bm2_counts": "detector"})
+        data.rename(columns=column_renames, inplace=True)
+        if data.columns.has_duplicates:
+            raise ValueError("HDF column names are not unique after applying Taipan aliases.")
+
+        if scan_axis in data.columns:
+            ordered_columns = [scan_axis] + [
+                column for column in data.columns if column != scan_axis
+            ]
+            data = data.reindex(columns=ordered_columns)
+
+        data.attrs = {"scanno": scanno, "scanax1": scan_axis, "title": title}
+        return data
+
+    def taipan_hdf_to_dat(self, hdf_path, expnum, output_path=None):
+        """Export a Taipan HDF scan as a whitespace-delimited Taipan ``.dat`` file.
+
+        The scan number and moving axes are read from the HDF file. By default,
+        the output file is written beside the HDF file; ``output_path`` may
+        specify a different output filename.
+        """
+        hdf_path = Path(hdf_path).expanduser()
+        if not hdf_path.is_file():
+            raise FileNotFoundError("Taipan HDF scan file does not exist: {}".format(hdf_path))
+        if hdf_path.suffixes[-2:] != [".nx", ".hdf"]:
+            raise ValueError("Expected a Taipan .nx.hdf file: {}".format(hdf_path))
+        if isinstance(expnum, (bool, np.bool_)) or not str(expnum).strip().isdigit():
+            raise ValueError("Experiment number must contain digits only.")
+        expnum = str(expnum).strip()
+
+        def read_text(file, dataset_path, default=""):
+            dataset = file.get(dataset_path)
+            if dataset is None:
+                return default
+            values = np.asarray(dataset[()]).reshape(-1)
+            if not len(values):
+                return default
+            value = values[0]
+            if isinstance(value, (bytes, np.bytes_)):
+                return value.decode("utf-8", errors="replace").strip()
+            return str(value).strip()
+
+        with h5py.File(str(hdf_path), "r") as file:
+            internal_filename = read_text(file, "/entry1/experiment/file_name")
+            internal_basename = internal_filename.replace("\\", "/").rsplit("/", 1)[-1]
+            scan_match = re.fullmatch(r"TPN(0{1,2}\d{6})\.nx\.hdf", internal_basename)
+            if scan_match is None:
+                raise ValueError(
+                    "Could not read a six-digit scan number from the HDF file_name metadata."
+                )
+            scanno = int(scan_match.group(1)[-6:])
+
+            data_group = file.get("/entry1/data")
+            signal = file.get("/entry1/data/data")
+            if data_group is None or signal is None:
+                raise ValueError("HDF file is missing the /entry1/data scan group.")
+            axis_value = signal.attrs.get("axes")
+            if axis_value is None:
+                raise ValueError("HDF scan data is missing its axes metadata.")
+            if isinstance(axis_value, (bytes, np.bytes_)):
+                axis_value = axis_value.decode("utf-8", errors="replace")
+            if isinstance(axis_value, str):
+                axes = [axis for axis in re.split(r"[,;:\s]+", axis_value.strip()) if axis]
+            else:
+                axes = [
+                    item.decode("utf-8", errors="replace").strip()
+                    if isinstance(item, (bytes, np.bytes_))
+                    else str(item).strip()
+                    for item in np.asarray(axis_value).reshape(-1)
+                ]
+                axes = [axis for axis in axes if axis]
+            if not 1 <= len(axes) <= 2 or len(set(axes)) != len(axes):
+                raise ValueError("HDF scan must specify one or two distinct moving axes.")
+
+            axis_data = {}
+            for axis in axes:
+                dataset = data_group.get(axis)
+                if dataset is None:
+                    target = signal.attrs.get("target", "")
+                    if isinstance(target, (bytes, np.bytes_)):
+                        target = target.decode("utf-8", errors="replace")
+                    target_path = str(target).rsplit("/", 1)[0] + "/" + axis
+                    dataset = file.get(target_path)
+                if dataset is None or not isinstance(dataset, h5py.Dataset):
+                    raise ValueError("HDF file is missing scan-axis data for '{}'.".format(axis))
+                values = np.asarray(dataset[()])
+                if values.ndim != 1:
+                    raise ValueError("HDF scan-axis '{}' must be one-dimensional.".format(axis))
+                axis_data[axis] = values
+
+            point_count = len(next(iter(axis_data.values())))
+            if point_count == 0 or any(len(values) != point_count for values in axis_data.values()):
+                raise ValueError("HDF scan axes have no points or inconsistent lengths.")
+
+            dataset_paths, column_names = descend_obj(file)
+            scan_columns = {}
+            for dataset_path, column_name in zip(dataset_paths, column_names):
+                if column_name in axis_data:
+                    continue
+                dataset = file[dataset_path]
+                values = np.asarray(dataset[()])
+                if values.ndim == 1 and len(values) == point_count:
+                    scan_columns.setdefault(column_name, values)
+
+            for axis, values in axis_data.items():
+                scan_columns[axis] = values
+
+            aliases = {
+                "VS_left": "vs_left",
+                "VS_right": "vs_right",
+                "sensorValueA": "T1_Sensor1",
+                "sensorValueB": "T1_Sensor2",
+                "sensorValueC": "T1_Sensor3",
+                "sensorValueD": "T1_Sensor4",
+                "setpoint1": "T1_Setpoint1",
+                "setpoint2": "T1_Setpoint2",
+                "setpoint3": "T1_Setpoint3",
+                "setpoint4": "T1_Setpoint4",
+            }
+            if "bm1_counts" in scan_columns and "bm2_counts" in scan_columns:
+                aliases.update({"bm1_counts": "monitor", "bm2_counts": "detector"})
+            renamed = {}
+            for name, values in scan_columns.items():
+                output_name = aliases.get(name, name)
+                if output_name in renamed:
+                    raise ValueError(
+                        "Multiple HDF datasets map to the .dat column '{}'.".format(
+                            output_name
+                        )
+                    )
+                renamed[output_name] = values
+            scan_columns = renamed
+            for name in ("qh", "qk", "ql", "en"):
+                scan_columns.setdefault(name, np.full(point_count, np.nan))
+            for name in (
+                "T1_Sensor1", "T1_Sensor2", "T1_Sensor3", "T1_Sensor4",
+                "T1_Setpoint1", "T1_Setpoint2", "T1_Setpoint3", "T1_Setpoint4",
+            ):
+                scan_columns.setdefault(name, np.full(point_count, np.nan))
+
+            title = read_text(file, "/entry1/experiment/title", "no title")
+            start_time = read_text(file, "/entry1/start_time")
+            end_time = read_text(file, "/entry1/end_time")
+            sample_name = read_text(file, "/entry1/sample/name")
+            sample_description = read_text(file, "/entry1/sample/description")
+            proposal = read_text(file, "/entry1/experiment/proposal_id")
+            lattice = ["nan"] * 6
+            unit_cell = file.get("/entry1/sample/unit_cell")
+            if isinstance(unit_cell, h5py.Group):
+                unit_cell_values = []
+                for key in ("a", "b", "c", "alpha", "beta", "gamma"):
+                    value = unit_cell.get(key)
+                    if value is None:
+                        unit_cell_values = []
+                        break
+                    unit_cell_values.append(float(np.asarray(value[()]).reshape(-1)[0]))
+                if unit_cell_values:
+                    lattice = ["{:.6f}".format(value) for value in unit_cell_values]
+
+        preferred_order = (
+            "ei", "vei", "ef", "e", "time", "detector",
+            "det_err", "monitor", "mcu", "m1", "m1_steps", "m1_counts",
+            "ps_right", "ps_left", "ps_top", "ps_bottom", "pa_right", "pa_left",
+            "pa_top", "pa_bottom", "m2", "mtilt", "mtrans", "vs_left",
+            "vs_right", "s1", "sgl", "sgu", "stl", "stu", "a1", "a2",
+            "atrans", "atilt", "ahfocus", "avfocus", "ptsamp", "tfloat", "temp",
+            "pghf", "pgvf", "cuhf", "cuvf", "s2",
+        )
+        data_columns = list(axes)
+        data_columns.extend(
+            name for name in ("qh", "qk", "ql", "en")
+            if name not in data_columns
+        )
+        data_columns.extend(
+            name for name in preferred_order
+            if name in scan_columns and name not in data_columns
+        )
+        data_columns.extend(name for name in scan_columns if name not in data_columns)
+        temperature_columns = (
+            "T1_Sensor1", "T1_Sensor2", "T1_Sensor3", "T1_Sensor4",
+            "T1_Setpoint1", "T1_Setpoint2", "T1_Setpoint3", "T1_Setpoint4",
+        )
+        data_columns = [
+            name for name in data_columns if name not in temperature_columns
+        ] + list(temperature_columns)
+        if any(len(scan_columns[name]) != point_count for name in data_columns):
+            raise ValueError("HDF scan datasets have inconsistent point counts.")
+
+        header = [
+            ("raw_file", hdf_path.name),
+            ("scan", str(scanno)),
+            ("start_time", start_time),
+            ("end_time", end_time),
+            ("proposal", proposal),
+            ("experiment", ""),
+            ("experiment_number", expnum),
+            ("command", ""),
+            ("builtin_command", ""),
+            ("users", ""),
+            ("local_contact", ""),
+            ("scan_title", title),
+            ("monochromator", ""),
+            ("analyzer", ""),
+            ("sense", ""),
+            ("collimation", sample_description),
+            ("samplename", sample_name),
+            ("sampletype", ""),
+            ("samplemosaic", ""),
+            ("latticeconstants", " ".join(lattice)),
+            ("ubmatrix", ""),
+            ("mode", ""),
+            ("plane_normal", ""),
+            ("ubconf", ""),
+            ("preset_type", ""),
+            ("preset_channel", ""),
+            ("preset_value", ""),
+            ("def_x", axes[0]),
+            ("def_y", axes[1] if len(axes) == 2 else "detector"),
+            ("col_headers", ""),
+        ]
+
+        if output_path is None:
+            output_file = hdf_path.with_name(
+                "TAIPAN_exp{}_scan{}.dat".format(expnum, scanno)
+            )
         else:
-            print("The scan list is wrong!")
+            output_file = Path(output_path).expanduser()
+            if output_file.suffix.lower() != ".dat":
+                raise ValueError("output_path must have a .dat extension.")
+        if not output_file.parent.is_dir():
+            raise NotADirectoryError(
+                "Output directory does not exist: {}".format(output_file.parent)
+            )
 
+        widths = {
+            name: max(12, len(name) + 1)
+            for name in ["Pt."] + data_columns
+        }
+        with output_file.open("w", encoding="utf-8", newline="\n") as output:
+            for key, value in header:
+                output.write("# {} = {}\n".format(key, value))
+            output.write("# " + "".join(
+                name.rjust(widths[name]) for name in ["Pt."] + data_columns
+            ) + "\n")
 
-        fileext      = ".nx.hdf"
-        fileinitial  = 'TPN'
-        fullfilename = fileinitial + filename + fileext
-        fullpath= ppath/ Path(fullfilename)
+            for row in range(point_count):
+                values = [row + 1]
+                values.extend(scan_columns[name][row] for name in data_columns)
+                formatted = []
+                for name, value in zip(["Pt."] + data_columns, values):
+                    if isinstance(value, (int, np.integer)):
+                        formatted.append(str(int(value)).rjust(widths[name]))
+                    elif isinstance(value, (float, np.floating)):
+                        formatted.append("{:.4f}".format(float(value)).rjust(widths[name]))
+                    else:
+                        formatted.append(str(value).rjust(widths[name]))
+                output.write("".join(formatted) + "\n")
 
-        namelist, col_list= h5dump(fullpath)
-
-        temptitle='no title'
-        pd_hdf  = pd.DataFrame([])
-        scaninfo    = {}
-
-        tempax = None
-        with h5py.File(str(fullpath), 'r') as file:
-            #print(file["/entry1/experiment/title"])
-            temptitle=file.get("/entry1/experiment/title")[0]    #get() is to get the dataset in hdf, you need the full path, it is always an array-like object, use [] to index
-            #print(temptitle)
-            for index, name in enumerate(namelist):
-                if name.find("data") != -1:
-                    xx = np.array(file[name])
-                    if len(xx) >= 2 and np.abs(xx[0]-xx[-1])/(len(xx)-1) > 0.0006:
-                        tempax = col_list[index]
-                else:  
-                    new_col         = pd.DataFrame(file[name])
-                    new_col.columns = [col_list[index]]
-                    pd_hdf       = pd.merge(pd_hdf, new_col, how='outer', left_index=True, right_index=True,suffixes=('', ''))
-
-
-        neworder=pd_hdf.columns.to_list()
-        
-        if tempax in neworder:
-            neworder.pop(neworder.index(tempax))
-            neworder.insert(0, tempax)
-        pd_hdf=pd_hdf.reindex(columns=neworder)
-        newcolnames=neworder.copy()
-        #newcolnames[newcolnames.index('qh')]= 'h'
-        #newcolnames[newcolnames.index('qk')]= 'k'
-        #newcolnames[newcolnames.index('ql')]= 'l'
-        #newcolnames[newcolnames.index('en')]= 'e'
-        if newcolnames.count('bm1_counts')>0 and newcolnames.count('bm2_counts')>0:
-            newcolnames[newcolnames.index('bm1_counts')]= 'monitor'
-            newcolnames[newcolnames.index('bm2_counts')]= 'detector'
-        if newcolnames.count('VS_left')>0 and newcolnames.count('VS_right')>0:
-            newcolnames[newcolnames.index('VS_left')] = 'vs_left'
-            newcolnames[newcolnames.index('VS_right')]= 'vs_right'
-        if 'sensorValueA' in pd_hdf:
-            newcolnames[newcolnames.index('sensorValueA')]= 'tempVTI'       #'T1_Sensor1'
-        if 'sensorValueB' in pd_hdf:
-            newcolnames[newcolnames.index('sensorValueB')]= 'tempSAMP'      #'T1_Sensor2'
-        if 'sensorValueC' in pd_hdf:
-            newcolnames[newcolnames.index('sensorValueC')]= 'tempSAMP_h1'   #'T1_Sensor3'
-        if 'sensorValueD' in pd_hdf:
-            newcolnames[newcolnames.index('sensorValueD')]= 'tempSAMP_h2'   #'T1_Sensor4'
-        if 'setpoint1' in pd_hdf:
-            newcolnames[newcolnames.index('setpoint1')]= 'tempSP1'          #'T1_Setpoint1'
-        if 'setpoint2' in pd_hdf:
-            newcolnames[newcolnames.index('setpoint2')]= 'tempSP2'          #'T1_Setpoint2'
-
-        pd_hdf.columns = newcolnames
-        
-        scaninfo={"scanno":scanno,"scanax1": tempax, "title": temptitle}
-        
-        print(pd_hdf[['qh','qk','ql', 'en', 'detector', 'monitor']])
-        print(pd_hdf.columns)
-        #there is not enough attrs items 
-        pd_hdf.attrs=scaninfo
-
-        return pd_hdf 
+        return output_file
 
     def taipan_scanlist_to_dflist(self, path="", scanlist=None):
 
@@ -706,7 +965,7 @@ class Taipan(TasData):
             print(f"An unexpected error occurred: {e}")
             return
 
-    def export_scanlist(self, path='', logfile=None, outputfile=None):
+    def export_scanlist(self, path='', logfile=None, outputfile=None, progress_callback=None):
         #this is the best function to use.
 
         ppath=Path(path)
@@ -725,30 +984,35 @@ class Taipan(TasData):
             command_list   = []
             scantitle_list = []
 
-            for hdfname in scanlist['scanhdf_name']:
+            total_files = len(scanlist)
+            for file_index, hdfname in enumerate(scanlist['scanhdf_name']):
 
                 filename = "TAIPAN_exp" + self.expnum + "_scan" + str(int(hdfname[-7:])) + '.dat'
                 datafilepath = Path(path)/Path("Datafiles")/Path(filename)
                 #print("file exists? {}".format(datafilepath.is_file()))
                 scanno_list.append(int(hdfname[-7:]))
+                command = ""
+                scantitle = ""
                 
                 if datafilepath.is_file():
                     try:
                         with datafilepath.open() as f:
-                            totallines=list(f)                              #read the lines in the file f, initialize a list
-                            for index, line in enumerate (totallines):
-
-                                if (line.find("# command =") != -1):  
-                                    command_list.append(line[11:-1])
-
-                                if (line.find("# scan_title =")!= -1):
-                                    scantitle_list.append(line[14:-1])
+                            for line in f:
+                                if not command and "# command =" in line:
+                                    command = line[11:].rstrip("\r\n")
+                                if not scantitle and "# scan_title =" in line:
+                                    scantitle = line[14:].rstrip("\r\n")
+                                if command and scantitle:
+                                    break
                     except IOError as e:
                         print("Couldn't open file ({}).".format(e))
                 else:
-                    command_list.append("no-file" )
-                    scantitle_list.append("no-file")
-                    print("File ({}) does not exist.".format(hdfname) )
+                    print("File ({}) does not exist.".format(hdfname))
+
+                command_list.append(command or "no-file")
+                scantitle_list.append(scantitle or "no-file")
+                if progress_callback is not None:
+                    progress_callback(file_index + 1, total_files)
 
 
             scan_dict = {"scan_no": scanno_list, "command_dat": command_list, "scantitle": scantitle_list}

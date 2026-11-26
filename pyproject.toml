@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tasvisan"
-version = "0.1.5"
+version = "0.2.1"
 description = "Toolkit for data reduction, normalization, combination, visualization and analyis of triple-axis spectrometers, especially for Tapain and Sika"
 readme = "README.md"
 requires-python = ">=3.8"
@@ -41,6 +41,9 @@ classifiers = [
 [project.urls]
 Homepage = "https://github.com/gcdengansto/TasVisAn"
 Repository = "https://github.com/gcdengansto/TasVisAn"
+
+[project.scripts]
+tasvisan = "tasvisan.gui.TASDataBrowser:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

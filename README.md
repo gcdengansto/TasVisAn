@@ -23,14 +23,11 @@ result = tasvisan.do_something()
 print(result)
 ```
 
-Run the GUI, Go to terminal:
+Run the GUI after installing the package:
 ```bash
-#run python in terminal
->python
-#in the prompt of python
->>import tasvisan
->>tasvisan.gui.TASDataBrowser.main()
->>
+tasvisan
+# or
+python -m tasvisan
 ```
 On linux like Ubuntu and Linuxmint, if you have warning like this:
 ```bash
