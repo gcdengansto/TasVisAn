@@ -11,9 +11,4 @@ notes and domain-specific behavior.
 
 ## API
 
-```{eval-rst}
-.. automodule:: tasvisan.utils.ubmatrx
-   :members:
-   :undoc-members:
-   :show-inheritance:
-```
+::: tasvisan.utils.ubmatrx

@@ -17,9 +17,4 @@ are available.
 
 ## API
 
-```{eval-rst}
-.. automodule:: tasvisan
-   :members:
-   :undoc-members:
-   :show-inheritance:
-```
+::: tasvisan

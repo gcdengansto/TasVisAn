@@ -13,6 +13,7 @@ tasvisan/
 |       |-- tas/
 |       |-- utils/
 |       |-- __init__.py
+|       |-- __main__.py
 |       `-- base.py
 |-- LICENSE
 |-- README.md
@@ -47,6 +48,9 @@ Helper functions and lower-level utilities used by the analysis layer.
 ## `src/tasvisan/gui`
 
 Qt-based graphical data browser and related UI resources.
+
+The package exposes this GUI through both the `tasvisan` console script and
+the `python -m tasvisan` module entry point.
 
 ## Documentation Scope
 

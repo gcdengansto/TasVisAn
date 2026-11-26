@@ -1,0 +1,52 @@
+site_name: TasVisAn Documentation
+site_description: Documentation for TasVisAn neutron triple-axis spectrometer tools
+site_url: https://gcdengansto.github.io/TasVisAn/
+repo_url: https://github.com/gcdengansto/TasVisAn
+docs_dir: docs
+site_dir: _build/mkdocs
+exclude_docs: |
+  _build/**
+
+theme:
+  name: mkdocs
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths:
+            - src
+          options:
+            docstring_style: google
+            members: true
+            show_if_no_docstring: true
+            show_source: false
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - User Guide:
+      - Installation: installation.md
+      - Quickstart: quickstart.md
+      - Instruments: instruments.md
+      - Project Structure: project_structure.md
+      - GUI Notes: gui_notes.md
+      - Troubleshooting: troubleshooting.md
+      - Development: development.md
+  - API Reference:
+      - Overview: api/index.md
+      - Package: api/tasvisan.md
+      - Base: api/base.md
+      - Taipan: api/taipan.md
+      - Sika: api/sika.md
+      - BT7: api/bt7.md
+      - BT4: api/bt4.md
+      - UB Matrix: api/ubmatrx.md

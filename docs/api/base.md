@@ -10,9 +10,4 @@ primary entry point in the API reference.
 
 ## API
 
-```{eval-rst}
-.. automodule:: tasvisan.base
-   :members:
-   :undoc-members:
-   :show-inheritance:
-```
+::: tasvisan.base

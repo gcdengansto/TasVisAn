@@ -9,9 +9,4 @@ for BT4 data formats and workflows.
 
 ## API
 
-```{eval-rst}
-.. automodule:: tasvisan.tas.bt4
-   :members:
-   :undoc-members:
-   :show-inheritance:
-```
+::: tasvisan.tas.bt4

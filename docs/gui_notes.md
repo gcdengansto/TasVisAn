@@ -12,12 +12,20 @@ The GUI is useful for:
 
 ## Entry Point
 
-The current README demonstrates launching the GUI from a Python session:
+After installation, launch the GUI from a terminal:
 
-```python
-import tasvisan
-tasvisan.gui.TASDataBrowser.main()
+```bash
+tasvisan
 ```
+
+The equivalent module entry point is:
+
+```bash
+python -m tasvisan
+```
+
+Both entry points call `tasvisan.gui.TASDataBrowser.main()`. The package
+`pyproject.toml` also declares `tasvisan = "tasvisan.gui.TASDataBrowser:main"`.
 
 ## Environment Requirements
 
@@ -51,5 +59,6 @@ can add:
 
 ## Build Consideration
 
-Because GUI modules are imported by the package, Sphinx builds may need the GUI
-dependencies installed unless imports are mocked in the docs configuration.
+Because API documentation imports package modules, MkDocs builds need the
+package dependencies installed; `docs/requirements-docs.txt` installs them
+alongside the MkDocs tooling.

@@ -9,9 +9,4 @@ It is responsible for Sika-oriented data parsing and analysis methods.
 
 ## API
 
-```{eval-rst}
-.. automodule:: tasvisan.tas.sika
-   :members:
-   :undoc-members:
-   :show-inheritance:
-```
+::: tasvisan.tas.sika

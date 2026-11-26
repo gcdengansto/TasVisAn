@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        <link rel="canonical" href="https://gcdengansto.github.io/TasVisAn/troubleshooting/">
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>Troubleshooting - TasVisAn Documentation</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../assets/_mkdocstrings.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">TasVisAn Documentation</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href=".." class="nav-link">Home</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">User Guide</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../installation/" class="dropdown-item">Installation</a>
+</li>
+                                    
+<li>
+    <a href="../quickstart/" class="dropdown-item">Quickstart</a>
+</li>
+                                    
+<li>
+    <a href="../instruments/" class="dropdown-item">Instruments</a>
+</li>
+                                    
+<li>
+    <a href="../project_structure/" class="dropdown-item">Project Structure</a>
+</li>
+                                    
+<li>
+    <a href="../gui_notes/" class="dropdown-item">GUI Notes</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">Troubleshooting</a>
+</li>
+                                    
+<li>
+    <a href="../development/" class="dropdown-item">Development</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">API Reference</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../api/" class="dropdown-item">Overview</a>
+</li>
+                                    
+<li>
+    <a href="../api/tasvisan/" class="dropdown-item">Package</a>
+</li>
+                                    
+<li>
+    <a href="../api/base/" class="dropdown-item">Base</a>
+</li>
+                                    
+<li>
+    <a href="../api/taipan/" class="dropdown-item">Taipan</a>
+</li>
+                                    
+<li>
+    <a href="../api/sika/" class="dropdown-item">Sika</a>
+</li>
+                                    
+<li>
+    <a href="../api/bt7/" class="dropdown-item">BT7</a>
+</li>
+                                    
+<li>
+    <a href="../api/bt4/" class="dropdown-item">BT4</a>
+</li>
+                                    
+<li>
+    <a href="../api/ubmatrx/" class="dropdown-item">UB Matrix</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../gui_notes/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../development/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="https://github.com/gcdengansto/TasVisAn/edit/master/docs/troubleshooting.md" class="nav-link"><i class="fa-brands fa-github"></i> Edit on GitHub</a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#troubleshooting" class="nav-link">Troubleshooting</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#documentation-build-issues" class="nav-link">Documentation Build Issues</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#gui-related-import-failures" class="nav-link">GUI-Related Import Failures</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#linux-opengl-or-runtime-warnings" class="nav-link">Linux OpenGL Or Runtime Warnings</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#markdown-page-not-appearing" class="nav-link">Markdown Page Not Appearing</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#broken-relative-links" class="nav-link">Broken Relative Links</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#first-build-recommendation" class="nav-link">First Build Recommendation</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h1>
+<h2 id="documentation-build-issues">Documentation Build Issues<a class="headerlink" href="#documentation-build-issues" title="Permanent link">&para;</a></h2>
+<h3 id="mkdocs-command-not-found"><code>mkdocs</code> Command Not Found<a class="headerlink" href="#mkdocs-command-not-found" title="Permanent link">&para;</a></h3>
+<p>Install the documentation dependencies from the repository root:</p>
+<pre><code class="language-bash">pip install -r docs/requirements-docs.txt
+</code></pre>
+<h3 id="mkdocsyml-not-found"><code>mkdocs.yml</code> Not Found<a class="headerlink" href="#mkdocsyml-not-found" title="Permanent link">&para;</a></h3>
+<p>Run MkDocs from the repository root, where <code>mkdocs.yml</code> is located:</p>
+<pre><code class="language-bash">mkdocs build
+</code></pre>
+<p>If running from another directory, pass the configuration file explicitly:</p>
+<pre><code class="language-bash">mkdocs build --config-file path/to/TasVisAn/mkdocs.yml
+</code></pre>
+<h3 id="mkdocstrings-import-errors">mkdocstrings Import Errors<a class="headerlink" href="#mkdocstrings-import-errors" title="Permanent link">&para;</a></h3>
+<p>The API pages use mkdocstrings to import package modules and generate their
+reference documentation. Install the project and its dependencies in the same
+environment:</p>
+<pre><code class="language-bash">pip install -r docs/requirements-docs.txt
+</code></pre>
+<p>If import errors persist, check that the missing package is installed in the
+Python environment used to run MkDocs. Runtime dependencies include NumPy,
+pandas, Matplotlib, SciPy, lmfit, h5py, Plotly, QtPy, PySide6, and inspy-conv.</p>
+<h2 id="gui-related-import-failures">GUI-Related Import Failures<a class="headerlink" href="#gui-related-import-failures" title="Permanent link">&para;</a></h2>
+<p>Because API docs import package modules, documentation builds may fail if
+runtime or Qt dependencies are missing. Reinstall the documentation
+dependencies, which include the project in editable mode:</p>
+<pre><code class="language-bash">pip install -r docs/requirements-docs.txt
+</code></pre>
+<h2 id="linux-opengl-or-runtime-warnings">Linux OpenGL Or Runtime Warnings<a class="headerlink" href="#linux-opengl-or-runtime-warnings" title="Permanent link">&para;</a></h2>
+<p>The README includes Linux notes for Qt or OpenGL warnings while launching the
+GUI. Those environment notes may help when the same warnings appear during
+local testing.</p>
+<h2 id="markdown-page-not-appearing">Markdown Page Not Appearing<a class="headerlink" href="#markdown-page-not-appearing" title="Permanent link">&para;</a></h2>
+<p>If a page does not appear in the built site:</p>
+<ol>
+<li>check that it is included in <code>mkdocs.yml</code> under <code>nav</code></li>
+<li>check that the page path is relative to the <code>docs/</code> directory</li>
+<li>verify that the Markdown file exists at that path</li>
+</ol>
+<h2 id="broken-relative-links">Broken Relative Links<a class="headerlink" href="#broken-relative-links" title="Permanent link">&para;</a></h2>
+<p>If a Markdown link does not resolve:</p>
+<ol>
+<li>confirm the target file exists in <code>docs/</code></li>
+<li>use a relative path such as <code>quickstart.md</code></li>
+<li>rebuild the site with <code>mkdocs build</code></li>
+</ol>
+<h2 id="first-build-recommendation">First Build Recommendation<a class="headerlink" href="#first-build-recommendation" title="Permanent link">&para;</a></h2>
+<p>For a clean documentation build:</p>
+<ol>
+<li>install docs tooling with <code>pip install -r docs/requirements-docs.txt</code></li>
+<li>run <code>mkdocs build</code> from the repository root</li>
+</ol></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

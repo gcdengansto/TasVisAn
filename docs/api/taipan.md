@@ -10,9 +10,4 @@ analysis workflows specialized for that instrument.
 
 ## API
 
-```{eval-rst}
-.. automodule:: tasvisan.tas.taipan
-   :members:
-   :undoc-members:
-   :show-inheritance:
-```
+::: tasvisan.tas.taipan

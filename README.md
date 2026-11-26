@@ -4,6 +4,7 @@
 
 > Install name: `tasvisan`  
 > Import name: `tasvisan`
+> Current package version: `0.2.1`
 
 ---
 
@@ -14,26 +15,37 @@ pip install tasvisan
 ```
 
 ## 📦 Usage
-```bash
+
+```python
 import tasvisan
 
-# Example usage
-# (replace with real functionality)
-result = tasvisan.do_something()
-print(result)
+# Create an instrument-specific object
+taipan = tasvisan.Taipan(expnum=12345, title="Example", sample="Sample", user="User")
+
+# Load a scan (edit the path for your experiment data)
+df = taipan.taipan_data_to_pd(path=r"D:\data", scanno=1)
+print(df.head())
 ```
 
-Run the GUI after installing the package:
+Run the Qt data browser after installing the package:
+
 ```bash
 tasvisan
 # or
 python -m tasvisan
 ```
-On linux like Ubuntu and Linuxmint, if you have warning like this:
+The `tasvisan` command is provided by the package entry point in `pyproject.toml`.
+
+On Linux distributions such as Ubuntu or Linux Mint, Qt/OpenGL warnings may appear:
+
 ```bash
-QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-user'libGL error: glx: failed to create dri3 screenlibGL error: failed to load driver: virtio_gpu python
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-user'
+libGL error: glx: failed to create dri3 screen
+libGL error: failed to load driver: virtio_gpu
 ```
-add the following lines in your .bashrc
+
+Add the following lines to `~/.bashrc`:
+
 ```bash
 # Ensure always render the GUI using software
 export LIBGL_ALWAYS_SOFTWARE=1
@@ -47,19 +59,25 @@ if [ -z "$XDG_RUNTIME_DIR" ]; then
     fi
 fi
 ```
-then run
+
+Then run:
+
 ```bash
 source ~/.bashrc
 ```
-Then, you can rerun the GUI interface in python again.
-
 
 ## 🎯 Features
-Modular design for scientific workflows
-Lightweight and easy to integrate into existing pipelines
-Designed for extensibility in research environments
-Compatible with NumPy-based data processing
-Friendly GUI for Data Browsing
+
+- Instrument-specific parsing for Taipan, Sika, BT7, and BT4
+- Data normalization, combination, flattening, and HKLW export
+- Simple, combined, and spline plotting
+- Random and grid-style contour mapping
+- Resolution-convolution initialization and fitting
+- Taipan and Sika command validation and scan simulation
+- Sika multichannel reduction and 3D plotting
+- Taipan and Sika HDF/data conversion support
+- Qt-based data browsing and visualization GUI
+- NumPy, pandas, Matplotlib, Plotly, lmfit, and HDF5 integration
 
 
 ## 📁 Project Structure
@@ -99,8 +117,19 @@ pip install -e .
 
 ## 📖 Documentation
 
-Documentation is under development.
-Usage examples and tutorials can be found at https://github.com/gcdengansto/TasVisAn.
+The documentation sources are in the [`docs/`](docs/) directory. They include
+installation instructions, a quickstart, instrument notes, GUI guidance,
+troubleshooting, and the API reference.
+
+Build the HTML documentation locally with:
+
+```bash
+pip install -r docs/requirements-docs.txt
+mkdocs build
+```
+
+Additional project information is available at
+https://github.com/gcdengansto/TasVisAn.
 
 ## 🤝 Contributing
 

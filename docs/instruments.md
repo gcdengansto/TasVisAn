@@ -15,12 +15,16 @@ analysis logic to each instrument family.
 - Intended for the Taipan thermal-neutron triple-axis spectrometer
 - Implemented in `tasvisan.tas.taipan`
 - Includes Taipan-specific data parsing and experiment handling
+- Supports ASCII and HDF-to-pandas workflows
+- Provides reduction, plotting, contour, export, polarisation, and scan-simulation tools
 
 ## `Sika`
 
 - Intended for the Sika cold-neutron triple-axis spectrometer
 - Implemented in `tasvisan.tas.sika`
 - Includes Sika-specific parsing and workflow support
+- Supports multichannel reduction and 3D plotting
+- Provides batch reduction, contour mapping, export, and scan-simulation tools
 
 ## `BT7`
 

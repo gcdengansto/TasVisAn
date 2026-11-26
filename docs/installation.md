@@ -17,36 +17,43 @@ mode from the repository root:
 pip install -e .
 ```
 
+Editable installation provides the `tasvisan` console command and the
+`python -m tasvisan` module entry point.
+
+## Launch The GUI
+
+After installation:
+
+```bash
+tasvisan
+```
+
+or:
+
+```bash
+python -m tasvisan
+```
+
 ## Install Documentation Tools
 
-If you are building the documentation manually, install Sphinx and Markdown
-support in the environment that will run the docs build:
-
-```bash
-pip install sphinx myst-parser furo
-```
-
-Optional tools for later improvements:
-
-```bash
-pip install sphinx-copybutton sphinx-autodoc-typehints
-```
-
-You can also keep the docs-related package list in:
-
-- `docs/requirements-docs.txt`
-
-and install it with:
+Install the package and MkDocs tooling from the repository root:
 
 ```bash
 pip install -r docs/requirements-docs.txt
 ```
 
+Build the site and preview it locally:
+
+```bash
+mkdocs build
+mkdocs serve
+```
+
 ## Dependency Notes
 
-This project imports several scientific and GUI packages at import time. For a
-successful Sphinx build, the build environment may need the same runtime
-dependencies that the package normally uses.
+This project imports several scientific and GUI packages at import time. For
+API documentation generation, the build environment also needs the package's
+runtime dependencies.
 
 Examples of dependencies declared by the project include:
 

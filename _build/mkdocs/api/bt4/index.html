@@ -1,0 +1,3475 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        <link rel="canonical" href="https://gcdengansto.github.io/TasVisAn/api/bt4/">
+        <link rel="shortcut icon" href="../../img/favicon.ico">
+        <title>BT4 - TasVisAn Documentation</title>
+        <link href="../../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../../css/brands.min.css" rel="stylesheet">
+        <link href="../../css/solid.min.css" rel="stylesheet">
+        <link href="../../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../../assets/_mkdocstrings.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../..">TasVisAn Documentation</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../.." class="nav-link">Home</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">User Guide</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../../installation/" class="dropdown-item">Installation</a>
+</li>
+                                    
+<li>
+    <a href="../../quickstart/" class="dropdown-item">Quickstart</a>
+</li>
+                                    
+<li>
+    <a href="../../instruments/" class="dropdown-item">Instruments</a>
+</li>
+                                    
+<li>
+    <a href="../../project_structure/" class="dropdown-item">Project Structure</a>
+</li>
+                                    
+<li>
+    <a href="../../gui_notes/" class="dropdown-item">GUI Notes</a>
+</li>
+                                    
+<li>
+    <a href="../../troubleshooting/" class="dropdown-item">Troubleshooting</a>
+</li>
+                                    
+<li>
+    <a href="../../development/" class="dropdown-item">Development</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">API Reference</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../" class="dropdown-item">Overview</a>
+</li>
+                                    
+<li>
+    <a href="../tasvisan/" class="dropdown-item">Package</a>
+</li>
+                                    
+<li>
+    <a href="../base/" class="dropdown-item">Base</a>
+</li>
+                                    
+<li>
+    <a href="../taipan/" class="dropdown-item">Taipan</a>
+</li>
+                                    
+<li>
+    <a href="../sika/" class="dropdown-item">Sika</a>
+</li>
+                                    
+<li>
+    <a href="../bt7/" class="dropdown-item">BT7</a>
+</li>
+                                    
+<li>
+    <a href="./" class="dropdown-item active" aria-current="page">BT4</a>
+</li>
+                                    
+<li>
+    <a href="../ubmatrx/" class="dropdown-item">UB Matrix</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../bt7/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../ubmatrx/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="https://github.com/gcdengansto/TasVisAn/edit/master/docs/api/bt4.md" class="nav-link"><i class="fa-brands fa-github"></i> Edit on GitHub</a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#tasvisantasbt4" class="nav-link">tasvisan.tas.bt4</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#overview" class="nav-link">Overview</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#api" class="nav-link">API</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#tasvisan.tas.bt4" class="nav-link">bt4</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#tasvisan.tas.bt4.BT4" class="nav-link">BT4</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#tasvisan.tas.bt4.TasData" class="nav-link">TasData</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#tasvisan.tas.bt4.AnglesToQhkl" class="nav-link">AnglesToQhkl</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#tasvisan.tas.bt4.PrefDemo" class="nav-link">PrefDemo</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#tasvisan.tas.bt4.PrefPhononDemo" class="nav-link">PrefPhononDemo</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#tasvisan.tas.bt4.SelFormFactor" class="nav-link">SelFormFactor</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#tasvisan.tas.bt4.SqwDemo" class="nav-link">SqwDemo</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#tasvisan.tas.bt4.angle2" class="nav-link">angle2</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#tasvisan.tas.bt4.fit_peak" class="nav-link">fit_peak</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#tasvisan.tas.bt4.gaussian_residual" class="nav-link">gaussian_residual</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#tasvisan.tas.bt4.lorentzian_residual" class="nav-link">lorentzian_residual</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#tasvisan.tas.bt4.ni_s2_residual" class="nav-link">ni_s2_residual</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#tasvisan.tas.bt4.ni_s2_residual_30p5meV" class="nav-link">ni_s2_residual_30p5meV</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#tasvisan.tas.bt4.strisfloat" class="nav-link">strisfloat</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#tasvisan.tas.bt4.strisint" class="nav-link">strisint</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="tasvisantasbt4"><code>tasvisan.tas.bt4</code><a class="headerlink" href="#tasvisantasbt4" title="Permanent link">&para;</a></h1>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<p>This module contains the <code>BT4</code> instrument-specific implementation.</p>
+<p>It extends the common <code>TasData</code> behavior with parsing and processing routines
+for BT4 data formats and workflows.</p>
+<h2 id="api">API<a class="headerlink" href="#api" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="tasvisan.tas.bt4"></a>
+    <div class="doc doc-contents first">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tasvisan.tas.bt4.BT4" class="doc doc-heading">
+            <code>BT4</code>
+
+
+<a href="#tasvisan.tas.bt4.BT4" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="TasData (tasvisan.base.TasData)" href="../base/#tasvisan.base.TasData">TasData</a></code></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tasvisan.tas.bt4.BT4.__init__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="fm">__init__</span><span class="p">(</span><span class="n">expnum</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">sample</span><span class="p">,</span> <span class="n">user</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.BT4.__init__" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tasvisan.tas.bt4.BT4.bt4_data_filelist" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">bt4_data_filelist</span><span class="p">(</span><span class="n">folder_path</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.BT4.bt4_data_filelist" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tasvisan.tas.bt4.BT4.bt4_data_parser" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">bt4_data_parser</span><span class="p">(</span><span class="n">file_path</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.BT4.bt4_data_parser" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Parse NICE format data file (.bt4) and return DataFrame with metadata.</p>
+<h5 id="tasvisan.tas.bt4.BT4.bt4_data_parser--parameters">Parameters:<a class="headerlink" href="#tasvisan.tas.bt4.BT4.bt4_data_parser--parameters" title="Permanent link">&para;</a></h5>
+<p>file_path : str or Path
+    Path to the NICE data file</p>
+<h5 id="tasvisan.tas.bt4.BT4.bt4_data_parser--returns">Returns:<a class="headerlink" href="#tasvisan.tas.bt4.BT4.bt4_data_parser--returns" title="Permanent link">&para;</a></h5>
+<p>df : pandas.DataFrame
+    DataFrame containing the data with metadata stored in df.attrs</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tasvisan.tas.bt4.BT4.bt4_data_to_pd" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">bt4_data_to_pd</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">filename</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.BT4.bt4_data_to_pd" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tasvisan.tas.bt4.BT4.bt4_filelist_to_dflist" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">bt4_filelist_to_dflist</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">filename_list</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.BT4.bt4_filelist_to_dflist" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tasvisan.tas.bt4.BT4.bt4_simpleplot" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">bt4_simpleplot</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">filename_list</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">fit</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">initial</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.BT4.bt4_simpleplot" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tasvisan.tas.bt4.BT4.print_exp" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">print_exp</span><span class="p">()</span></code>
+
+<a href="#tasvisan.tas.bt4.BT4.print_exp" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="tasvisan.tas.bt4.TasData" class="doc doc-heading">
+            <code>TasData</code>
+
+
+<a href="#tasvisan.tas.bt4.TasData" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>TAS (Triple Axis Spectrometer) Data analysis class.</p>
+<p>This class handles pandas DataFrames containing reduced TAS data with standardized
+column names including: 'qh', 'qk', 'ql', 'en', 'ei', 'ef', 'q', 'm1', 'm2', 
+'s1', 's2', 'a1', 'a2', 'sgu', 'sgl', 'detector', 'monitor', 'time', 'tempSAMP', 'tempVTI',
+'tempSAMP_h1', 'tempSAMP_h2', 'magField'</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="tasvisan.tas.bt4.TasData.VARIANCE_THRESHOLD" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">VARIANCE_THRESHOLD</span> <span class="o">=</span> <span class="mf">0.0006</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-class-attribute"><code>class-attribute</code></small>
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#tasvisan.tas.bt4.TasData.VARIANCE_THRESHOLD" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="tasvisan.tas.bt4.TasData.exp" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">exp</span> <span class="o">=</span> <span class="kc">None</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#tasvisan.tas.bt4.TasData.exp" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="tasvisan.tas.bt4.TasData.expnum" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">expnum</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">expnum</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#tasvisan.tas.bt4.TasData.expnum" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="tasvisan.tas.bt4.TasData.multichannel" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">multichannel</span> <span class="o">=</span> <span class="kc">False</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#tasvisan.tas.bt4.TasData.multichannel" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="tasvisan.tas.bt4.TasData.multichannel_config" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">multichannel_config</span> <span class="o">=</span> <span class="kc">None</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#tasvisan.tas.bt4.TasData.multichannel_config" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="tasvisan.tas.bt4.TasData.multidetector_config" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">multidetector_config</span> <span class="o">=</span> <span class="kc">None</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#tasvisan.tas.bt4.TasData.multidetector_config" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="tasvisan.tas.bt4.TasData.sample" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">sample</span> <span class="o">=</span> <span class="n">sample</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#tasvisan.tas.bt4.TasData.sample" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="tasvisan.tas.bt4.TasData.tasname" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">tasname</span> <span class="o">=</span> <span class="n">tasname</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#tasvisan.tas.bt4.TasData.tasname" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="tasvisan.tas.bt4.TasData.title" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">title</span> <span class="o">=</span> <span class="n">title</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#tasvisan.tas.bt4.TasData.title" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="tasvisan.tas.bt4.TasData.total_channel_number" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">total_channel_number</span> <span class="o">=</span> <span class="mi">1</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#tasvisan.tas.bt4.TasData.total_channel_number" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="tasvisan.tas.bt4.TasData.total_det_number" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">total_det_number</span> <span class="o">=</span> <span class="mi">1</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#tasvisan.tas.bt4.TasData.total_det_number" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="tasvisan.tas.bt4.TasData.user" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">user</span> <span class="o">=</span> <span class="n">user</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-instance-attribute"><code>instance-attribute</code></small>
+  </span>
+
+<a href="#tasvisan.tas.bt4.TasData.user" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tasvisan.tas.bt4.TasData.__init__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="fm">__init__</span><span class="p">(</span><span class="n">tasname</span><span class="p">,</span> <span class="n">expnum</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">sample</span><span class="p">,</span> <span class="n">user</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.TasData.__init__" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Initialize TasData instance.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>tasname</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Name of the TAS instrument</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>expnum</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> or <span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Experiment number</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>title</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Experiment title</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>sample</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Sample description</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>user</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span> or <span title="tuple">tuple</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>List of users (non-empty)</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tasvisan.tas.bt4.TasData.print_exp" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">print_exp</span><span class="p">()</span></code>
+
+<a href="#tasvisan.tas.bt4.TasData.print_exp" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Print experiment information.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tasvisan.tas.bt4.TasData.tas_3hepolar_mag_nuclear_mix_correction" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">tas_3hepolar_mag_nuclear_mix_correction</span><span class="p">(</span><span class="n">df_mag</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">df_nuclear</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">tstamp</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">polarizer_par</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">analyzer_par</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.TasData.tas_3hepolar_mag_nuclear_mix_correction" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>df_mag and df_nuclear are measured one after each other we could consider the time stamp the same
+df_mag is the magnetic peak scan in the +- or -+ channel with some ++/-- leakage
+df_nuclear is the nuclear peak scan in the ++ or -- channel
+polarizer_par is the polarizer polarization parameters
+analyzer_par is the analyzer polarization parameters</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tasvisan.tas.bt4.TasData.tas_3hepolar_magneticpeaks_correction" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">tas_3hepolar_magneticpeaks_correction</span><span class="p">(</span><span class="n">dflist</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ts_list</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">polarizer_par</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">analyzer_par</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.TasData.tas_3hepolar_magneticpeaks_correction" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>dflist is the list of magnetic peaks
+ts_list is the time list when the magnetic peaks was measured
+polarizer_par is the polarizer parameters P0, Gamma, Opacity
+analyzer_par  is the analyzer  parameters P0, Gamma, Opacity</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tasvisan.tas.bt4.TasData.tas_3hepolar_nuclearpeaks_correction" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">tas_3hepolar_nuclearpeaks_correction</span><span class="p">(</span><span class="n">dflist</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ts_list</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">polarizer_par</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">analyzer_par</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.TasData.tas_3hepolar_nuclearpeaks_correction" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>dflist is the list of nuclear peaks
+ts_list is the time list when the nuclear peaks were measured
+polarizer_par is the polarizer parameters P0, Gamma, Opacity
+analyzer_par  is the analyzer  parameters P0, Gamma, Opacity</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tasvisan.tas.bt4.TasData.tas_3hepolar_singlecell_decay_fit" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">tas_3hepolar_singlecell_decay_fit</span><span class="p">(</span><span class="n">dflist_decay</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">tstamp_decay</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">df_empty</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">initial_guess</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.TasData.tas_3hepolar_singlecell_decay_fit" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>This function is to calculate the polarization percentrage of a single cell, either polarizer or analyzer
+dflist_decay is a df list [df1, df2, ...] having the same nuclear peak scan from the cell change to the end, cell polarization decay completely
+the last element in dflist_decay should be the result with the unpolarized/depolarized cell
+tstamp_decay gives the time stamp of the scans in dflist_decay
+df_empty is the scan without cell in the beampath
+initial_guess = [0.75, 72] are the initial polarization 0.75 and the decay life time 72h
+all the measurements should be counted againt sufficient monitor</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tasvisan.tas.bt4.TasData.tas_Heusler_flipping_ratio_calc" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">tas_Heusler_flipping_ratio_calc</span><span class="p">(</span><span class="n">df_flipoff</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">df_flipon</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.TasData.tas_Heusler_flipping_ratio_calc" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>This function is for the calculation of the flipping ratio of Heusler polarizer and analyzer
+df_flipoff and df_flipon are measured from the same nuclear peak with the flipper off and flipper on.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tasvisan.tas.bt4.TasData.tas_Heusler_magneticpeaks_correction" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">tas_Heusler_magneticpeaks_correction</span><span class="p">(</span><span class="n">dflist</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">FR</span><span class="o">=</span><span class="mf">20.0</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.TasData.tas_Heusler_magneticpeaks_correction" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>This function applies the static flipping ratio correction to magnetic peak scans.
+dflist are the magnetic peak scans.
+FR is the measured flipping ratio.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tasvisan.tas.bt4.TasData.tas_batchexport_hklw" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">tas_batchexport_hklw</span><span class="p">(</span><span class="n">dflist</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.TasData.tas_batchexport_hklw" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tasvisan.tas.bt4.TasData.tas_bosecorrect" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">tas_bosecorrect</span><span class="p">(</span><span class="n">dflist</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">sample_T</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.TasData.tas_bosecorrect" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Apply Bose-Einstein population correction to inelastic neutron scattering data.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>dflist</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>List of scan DataFrames to correct. Each must carry
+attrs['scanax1'] and a non-negative 'en' column.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>sample_T</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Sample temperature in Kelvin</p>
+              </div>
+            </td>
+            <td>
+                  <code>1.5</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>list</code></td>            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>List of corrected DataFrames. Non-energy scans are skipped
+(warned) and therefore do not appear in the returned list.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tasvisan.tas.bt4.TasData.tas_calc_ub" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">tas_calc_ub</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">beta</span><span class="p">,</span> <span class="n">gamma</span><span class="p">,</span> <span class="n">hkl1</span><span class="p">,</span> <span class="n">peak1</span><span class="p">,</span> <span class="n">hkl2</span><span class="p">,</span> <span class="n">peak2</span><span class="p">,</span> <span class="n">d_m</span><span class="o">=</span><span class="mf">3.354</span><span class="p">,</span> <span class="n">d_a</span><span class="o">=</span><span class="mf">3.354</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.TasData.tas_calc_ub" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Calibrate the UB matrix from two Bragg reflections.</p>
+<p>Creates a TripleAxisUB instance from the sample lattice parameters,
+then computes the orientation matrix (U) and UB matrix from two
+measured alignment peaks, including any sample goniometer tilt
+(sgu/sgl) present during each measurement. After this method returns,
+<code>self.tas_ub</code> is available and can be used by
+<code>tas_multichannel_reduction</code> for angle-to-HKL conversion.</p>
+<h5 id="tasvisan.tas.bt4.TasData.tas_calc_ub--parameters">Parameters<a class="headerlink" href="#tasvisan.tas.bt4.TasData.tas_calc_ub--parameters" title="Permanent link">&para;</a></h5>
+<p>a, b, c : float
+    Unit-cell lengths in Angstrom.
+alpha, beta, gamma : float
+    Unit-cell angles in degrees.
+hkl1, hkl2 : array-like, length 3
+    Miller indices of the two alignment reflections.
+peak1, peak2 : dict or tuple
+    Per-peak measured motor state. As a dict::</p>
+<pre><code>    {'s1': .., 's2': .., 'sgu': .., 'sgl': .., 'm2': ..}
+
+(``sgu`` / ``sgl`` default to 0.0 if omitted). Or as a tuple::
+
+    (s1, s2, sgu, sgl, m2)   or   (s1, s2, m2)
+
+All angles in degrees. Each peak's ``m2`` sets its own elastic
+wavelength; the two peaks may use different monochromator angles.
+</code></pre>
+<p>d_m, d_a : float, optional
+    Monochromator / analyzer d-spacing in Angstrom (default PG(002)
+    = 3.354).</p>
+<h5 id="tasvisan.tas.bt4.TasData.tas_calc_ub--returns">Returns<a class="headerlink" href="#tasvisan.tas.bt4.TasData.tas_calc_ub--returns" title="Permanent link">&para;</a></h5>
+<p>numpy.ndarray, shape (3, 3)
+    The 3x3 UB matrix (Busing-Levy convention).</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tasvisan.tas.bt4.TasData.tas_combplot" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">tas_combplot</span><span class="p">(</span><span class="n">dflist</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">fit</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">norm_mon_count</span><span class="o">=-</span><span class="mi">999999</span><span class="p">,</span> <span class="n">overplot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">initial</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.TasData.tas_combplot" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Combined plot of multiple TAS scans.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>dflist</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>List of DataFrames or lists of DataFrames to plot</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>fit</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Whether to perform fitting</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>norm_mon_count</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Monitor count for normalization</p>
+              </div>
+            </td>
+            <td>
+                  <code>-999999</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>overplot</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Whether to plot all scans on same axes</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>offset</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Y-offset for overplotted scans</p>
+              </div>
+            </td>
+            <td>
+                  <code>1000</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>initial</code>
+            </td>
+            <td>
+                  <code><span title="dict">dict</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Initial parameters for fitting</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>tuple</code></td>            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>(fitted_df, params_df, fig, axs) where axs is always a list of Axes</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tasvisan.tas.bt4.TasData.tas_combspline" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">tas_combspline</span><span class="p">(</span><span class="n">dflist</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">fit</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">norm_mon_count</span><span class="o">=-</span><span class="mi">999999</span><span class="p">,</span> <span class="n">overplot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">initial</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.TasData.tas_combspline" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Combined plot of multiple TAS scans.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>dflist</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>List of DataFrames or lists of DataFrames to plot</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>fit</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Whether to perform fitting</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>norm_mon_count</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Monitor count for normalization</p>
+              </div>
+            </td>
+            <td>
+                  <code>-999999</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>overplot</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Whether to plot all scans on same axes</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>offset</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Y-offset for overplotted scans</p>
+              </div>
+            </td>
+            <td>
+                  <code>1000</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>initial</code>
+            </td>
+            <td>
+                  <code><span title="dict">dict</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Initial parameters for fitting</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>tuple</code></td>            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>(fitted_df, params_df, fig, axs) where axs is always a list of Axes</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tasvisan.tas.bt4.TasData.tas_conv_init" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">tas_conv_init</span><span class="p">(</span><span class="n">hklw</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">exp</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">initial</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">magion</span><span class="o">=</span><span class="s1">&#39;none&#39;</span><span class="p">,</span> <span class="n">sqw</span><span class="o">=</span><span class="n">SqwDemo</span><span class="p">,</span> <span class="n">pref</span><span class="o">=</span><span class="n">PrefDemo</span><span class="p">,</span> <span class="n">ef</span><span class="o">=</span><span class="mf">14.87</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.TasData.tas_conv_init" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Initialize TAS convolution calculation.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>hklw</code>
+            </td>
+            <td>
+                  <code><span title="pandas.DataFrame">DataFrame</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>HKLW data</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>exp</code>
+            </td>
+            <td>
+                  <code><span title="inspy.TripleAxisSpectr">TripleAxisSpectr</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Experiment configuration</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>initial</code>
+            </td>
+            <td>
+                  <code><span title="dict">dict</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Initial parameters</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>fixlist</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Fixed parameter flags</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>magion</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Magnetic ion type</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;none&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>sqw</code>
+            </td>
+            <td>
+                  <code>function</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Scattering function</p>
+              </div>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="SqwDemo(H, K, L, W, p) (tasvisan.utils.toolfunc.SqwDemo)" href="#tasvisan.tas.bt4.SqwDemo">SqwDemo</a></code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>pref</code>
+            </td>
+            <td>
+                  <code>function</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Prefactor function</p>
+              </div>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="PrefDemo(H, K, L, W, EXP, p) (tasvisan.utils.toolfunc.PrefDemo)" href="#tasvisan.tas.bt4.PrefDemo">PrefDemo</a></code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>smoothfit</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Whether to use smooth fitting</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>np.ndarray: Initial simulation result</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tasvisan.tas.bt4.TasData.tas_convfit" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">tas_convfit</span><span class="p">(</span><span class="n">hklw</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">exp</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">initial</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">fixlist</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">magion</span><span class="o">=</span><span class="s1">&#39;none&#39;</span><span class="p">,</span> <span class="n">sqw</span><span class="o">=</span><span class="n">SqwDemo</span><span class="p">,</span> <span class="n">pref</span><span class="o">=</span><span class="n">PrefDemo</span><span class="p">,</span> <span class="n">ef</span><span class="o">=</span><span class="mf">14.87</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.TasData.tas_convfit" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Perform TAS convolution fitting.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>hklw</code>
+            </td>
+            <td>
+                  <code><span title="pandas.DataFrame">DataFrame</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>HKLW data</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>exp</code>
+            </td>
+            <td>
+                  <code><span title="inspy.TripleAxisSpectr">TripleAxisSpectr</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Experiment configuration</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>initial</code>
+            </td>
+            <td>
+                  <code><span title="dict">dict</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Initial parameters</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>fixlist</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Fixed parameter flags</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>magion</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Magnetic ion type</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;none&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>sqw</code>
+            </td>
+            <td>
+                  <code>function</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Scattering function</p>
+              </div>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="SqwDemo(H, K, L, W, p) (tasvisan.utils.toolfunc.SqwDemo)" href="#tasvisan.tas.bt4.SqwDemo">SqwDemo</a></code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>pref</code>
+            </td>
+            <td>
+                  <code>function</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Prefactor function</p>
+              </div>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="PrefDemo(H, K, L, W, EXP, p) (tasvisan.utils.toolfunc.PrefDemo)" href="#tasvisan.tas.bt4.PrefDemo">PrefDemo</a></code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>smoothfit</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Whether to use smooth fitting</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>tuple</code></td>            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>(param_err, hkle_fit) - fitted parameters and smooth curve</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tasvisan.tas.bt4.TasData.tas_datacombine" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">tas_datacombine</span><span class="p">(</span><span class="n">dflist</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">norm_mon_count</span><span class="o">=-</span><span class="mi">999999</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.TasData.tas_datacombine" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Combine multiple scans into a single DataFrame.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>dflist</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>List of DataFrames to combine</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>norm_mon_count</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Monitor count for normalization</p>
+              </div>
+            </td>
+            <td>
+                  <code>-999999</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>pd.DataFrame: Combined DataFrame</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tasvisan.tas.bt4.TasData.tas_dataflatten" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">tas_dataflatten</span><span class="p">(</span><span class="n">dflist</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">norm_mon_count</span><span class="o">=-</span><span class="mi">999999</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.TasData.tas_dataflatten" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Flatten a single-level-nested dflist into a flat list of normalized,
+single-scan DataFrames.</p>
+<p>Each element of dflist must be either:
+- a single pd.DataFrame (one scan), which is normalized on its own; or
+- a list of pd.DataFrame (a group of scans on the same axis), which is
+    normalized and combined into one DataFrame via tas_datacombine.</p>
+<p>Only ONE level of nesting is supported, e.g. [123, 125, [133, 256], 167]
+(numbers standing in for DataFrames). A list nested inside another list
+raises TypeError.</p>
+<p>This function performs normalization itself -- do NOT call
+tas_datanormalize(dflist, ...) before this, or scans will be normalized
+twice.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>dflist</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>List of DataFrames and/or one-level-nested lists of DataFrames.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>norm_mon_count</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Target monitor count (see tas_datanormalize).
+If negative, auto-derived once from the first usable DataFrame
+(whether top-level or the first element of a nested group) and
+shared by every element, so all scans are normalized consistently.</p>
+              </div>
+            </td>
+            <td>
+                  <code>-999999</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>list[pd.DataFrame]: Flat list, same length as dflist, of normalized</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>single DataFrames, each with a guaranteed valid .attrs['scanax1'].</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tasvisan.tas.bt4.TasData.tas_datanormalize" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">tas_datanormalize</span><span class="p">(</span><span class="n">dflist</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">norm_mon_count</span><span class="o">=-</span><span class="mi">999999</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.TasData.tas_datanormalize" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Normalize detector counts by monitor counts.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>dflist</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>List of pandas DataFrames and/or nested lists of DataFrames
+to normalize. Structure (DataFrame vs list) is preserved in the output;
+nested lists are normalized recursively with the same norm_mon_count.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>norm_mon_count</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Target monitor count for normalization.
+If negative, derived from the mean monitor count of the first
+DataFrame found (top-level only; see _first_dataframe for nested lookup).</p>
+              </div>
+            </td>
+            <td>
+                  <code>-999999</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>list</code></td>            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Same shape as dflist (lists stay lists, DataFrames stay DataFrames),</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+<td></td>            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>with 'detector' rescaled to norm_mon_count.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tasvisan.tas.bt4.TasData.tas_expconfig" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">tas_expconfig</span><span class="p">(</span><span class="n">ef</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.TasData.tas_expconfig" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Configure TAS experiment parameters.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>ef</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Fixed energy (default 5 meV)</p>
+              </div>
+            </td>
+            <td>
+                  <code>5</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>TripleAxisSpectr</code></td>            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Configured experiment object</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tasvisan.tas.bt4.TasData.tas_export_hklw" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">tas_export_hklw</span><span class="p">(</span><span class="n">dflist</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">hklw_file</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.TasData.tas_export_hklw" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Export HKLW data to CSV file.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>dflist</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>List of DataFrames to export</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>hklw_file</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Output filename</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;&#39;</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>pd.DataFrame: Exported HKLW data</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tasvisan.tas.bt4.TasData.tas_multichannel_config" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">tas_multichannel_config</span><span class="p">(</span><span class="n">total_channel_number</span><span class="o">=</span><span class="mi">21</span><span class="p">,</span> <span class="n">total_det_number</span><span class="o">=</span><span class="mi">48</span><span class="p">,</span> <span class="n">all_detname_list</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">all_det_eff_list</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">s2_offset_list</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">det_channel_list</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.TasData.tas_multichannel_config" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Configure multichannel detector setup.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>total_channel_number</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Total number of channels</p>
+              </div>
+            </td>
+            <td>
+                  <code>21</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>total_det_number</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Total number of detector tubes</p>
+              </div>
+            </td>
+            <td>
+                  <code>48</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>all_detname_list</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>List of detector names</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>all_det_eff_list</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>List of detector efficiencies</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>s2_offset_list</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>List of S2 angle offsets for each channel</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>det_channel_list</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>List of detector-to-channel mappings</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tasvisan.tas.bt4.TasData.tas_multichannel_plot3d" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">tas_multichannel_plot3d</span><span class="p">(</span><span class="n">dflist</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">xcol</span><span class="o">=</span><span class="s1">&#39;qh&#39;</span><span class="p">,</span> <span class="n">ycol</span><span class="o">=</span><span class="s1">&#39;ql&#39;</span><span class="p">,</span> <span class="n">zcol</span><span class="o">=</span><span class="s1">&#39;en&#39;</span><span class="p">,</span> <span class="n">perc_low</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">perc_high</span><span class="o">=</span><span class="mi">95</span><span class="p">,</span> <span class="n">xlim</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ylim</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">zlim</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s1">&#39;QH [r.l.u]&#39;</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s1">&#39;QL [r.l.u]&#39;</span><span class="p">,</span> <span class="n">zlabel</span><span class="o">=</span><span class="s1">&#39;E [meV]&#39;</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.TasData.tas_multichannel_plot3d" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Create 3D scatter plot of multichannel data.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>dflist</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>List of DataFrames</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>xcol</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>X-axis column name</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;qh&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>ycol</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Y-axis column name</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;ql&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>zcol</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Z-axis column name</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;en&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>perc_low</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Lower percentile for color scaling</p>
+              </div>
+            </td>
+            <td>
+                  <code>5</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>perc_high</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Upper percentile for color scaling</p>
+              </div>
+            </td>
+            <td>
+                  <code>95</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>xlim</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>X-axis limits</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>ylim</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Y-axis limits</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>zlim</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Z-axis limits</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>xlabel</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>X-axis label</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;QH [r.l.u]&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>ylabel</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Y-axis label</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;QL [r.l.u]&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>zlabel</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Z-axis label</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;E [meV]&#39;</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>tuple</code></td>            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>(X, Y, Z, A, ax) - coordinates, intensities, and axes</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tasvisan.tas.bt4.TasData.tas_multichannel_reduction" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">tas_multichannel_reduction</span><span class="p">(</span><span class="n">df</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.TasData.tas_multichannel_reduction" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Reduce multichannel detector data.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>df</code>
+            </td>
+            <td>
+                  <code><span title="pandas.DataFrame">DataFrame</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Input DataFrame with detector data</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>list</code></td>            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>List of DataFrames for each channel</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tasvisan.tas.bt4.TasData.tas_random_contour" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">tas_random_contour</span><span class="p">(</span><span class="n">df_reduced</span><span class="p">,</span> <span class="n">x_col</span><span class="o">=</span><span class="s1">&#39;qh&#39;</span><span class="p">,</span> <span class="n">y_col</span><span class="o">=</span><span class="s1">&#39;en&#39;</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s1">&#39;Q [rlu]&#39;</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s1">&#39;Energy transfer [meV]&#39;</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">vminmax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">output_file</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.TasData.tas_random_contour" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Create a contour plot using matplotlib.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>df_reduced</code>
+            </td>
+            <td>
+                  <code><span title="pandas.DataFrame">DataFrame</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>DataFrame with reduced data</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>x_col</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>X-axis column name</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;qh&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>y_col</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Y-axis column name</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;en&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>xtitle</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>X-axis label</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>ytitle</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Y-axis label</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>vminmax</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Min and max values for intensity</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>output_file</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Optional output filename</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>tuple</code></td>            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>(xi, yi, zi, ax) - grid coordinates, interpolated intensity, and axes</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tasvisan.tas.bt4.TasData.tas_simpleplot" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">tas_simpleplot</span><span class="p">(</span><span class="n">dflist</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">fit</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">initial</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.TasData.tas_simpleplot" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Simple plot and fit of TAS data.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>dflist</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>List of DataFrames to plot</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>fit</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Whether to perform fitting</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>initial</code>
+            </td>
+            <td>
+                  <code><span title="dict">dict</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Initial parameters for fitting</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>tuple</code></td>            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>(fitted_df, params_df, fig, axs)</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="tasvisan.tas.bt4.TasData.tas_tidy_contour" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">tas_tidy_contour</span><span class="p">(</span><span class="n">dflist</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">x_col</span><span class="o">=</span><span class="s1">&#39;qh&#39;</span><span class="p">,</span> <span class="n">y_col</span><span class="o">=</span><span class="s1">&#39;en&#39;</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="s1">&#39;Q [rlu]&#39;</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s1">&#39;E [meV]&#39;</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">vminmax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">bRot</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.TasData.tas_tidy_contour" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Combine scans into a contour plot.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>dflist</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>List of DataFrames</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>vminmax</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Min/max values for contour</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>x_col</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>X-axis column name</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;qh&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>y_col</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Y-axis column name</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;en&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>scan_range</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Range for x-axis</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>xlabel</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>X-axis label</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;Q [rlu]&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>ylabel</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Y-axis label</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;E [meV]&#39;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>title</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Plot title</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>ax</code>
+            </td>
+            <td>
+                  <code>Axes</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Optional axes to plot on</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>tuple</code></td>            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>(xx, yy, intensity, ax) - grid coordinates, intensity, and axes</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tasvisan.tas.bt4.AnglesToQhkl" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">AnglesToQhkl</span><span class="p">(</span><span class="n">m2</span><span class="p">,</span> <span class="n">s1</span><span class="p">,</span> <span class="n">s2</span><span class="p">,</span> <span class="n">a2</span><span class="p">,</span> <span class="n">sgu</span><span class="p">,</span> <span class="n">sgl</span><span class="p">,</span> <span class="n">UBMat</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.AnglesToQhkl" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tasvisan.tas.bt4.PrefDemo" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">PrefDemo</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">L</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="n">EXP</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.PrefDemo" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tasvisan.tas.bt4.PrefPhononDemo" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">PrefPhononDemo</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">L</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="n">EXP</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.PrefPhononDemo" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tasvisan.tas.bt4.SelFormFactor" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">SelFormFactor</span><span class="p">(</span><span class="n">magion</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.SelFormFactor" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tasvisan.tas.bt4.SqwDemo" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">SqwDemo</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="n">L</span><span class="p">,</span> <span class="n">W</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.SqwDemo" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tasvisan.tas.bt4.angle2" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">angle2</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">lattice</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.angle2" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Function necessary for Prefactor functions</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tasvisan.tas.bt4.fit_peak" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">fit_peak</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">func</span><span class="o">=</span><span class="s1">&#39;G&#39;</span><span class="p">,</span> <span class="n">initial</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.fit_peak" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tasvisan.tas.bt4.gaussian_residual" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">gaussian_residual</span><span class="p">(</span><span class="n">pars</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.gaussian_residual" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Model a decaying sine wave and subtract data.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tasvisan.tas.bt4.lorentzian_residual" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">lorentzian_residual</span><span class="p">(</span><span class="n">pars</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.lorentzian_residual" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Model a decaying sine wave and subtract data.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tasvisan.tas.bt4.ni_s2_residual" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">ni_s2_residual</span><span class="p">(</span><span class="n">pars</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.ni_s2_residual" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Model a decaying sine wave and subtract data.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tasvisan.tas.bt4.ni_s2_residual_30p5meV" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">ni_s2_residual_30p5meV</span><span class="p">(</span><span class="n">pars</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.ni_s2_residual_30p5meV" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Model a decaying sine wave and subtract data.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tasvisan.tas.bt4.strisfloat" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">strisfloat</span><span class="p">(</span><span class="n">num</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.strisfloat" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="tasvisan.tas.bt4.strisint" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">strisint</span><span class="p">(</span><span class="n">num</span><span class="p">)</span></code>
+
+<a href="#tasvisan.tas.bt4.strisint" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "../..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../../js/base.js"></script>
+        <script src="../../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

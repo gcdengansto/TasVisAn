@@ -21,28 +21,35 @@ The main public classes exposed at package level are:
 These classes provide the core entry points for instrument-specific data loading
 and analysis workflows.
 
-## GUI Entry Point
-
-The repository README shows the GUI being launched from Python like this:
+## Load A Taipan Scan
 
 ```python
-import tasvisan
-tasvisan.gui.TASDataBrowser.main()
+from tasvisan import Taipan
+
+taipan = Taipan(expnum=12345, title="Example", sample="Sample", user="User")
+df = taipan.taipan_data_to_pd(path=r"D:\data", scanno=1)
+print(df.head())
 ```
 
-This workflow depends on a working Qt environment and the GUI dependencies being
-installed correctly.
+The exact constructor metadata and file locations depend on the instrument and
+experiment. See the Taipan and Sika API pages for instrument-specific methods.
 
-## Suggested First Examples To Add Later
+## GUI Entry Point
 
-This page is currently a placeholder for fuller examples. Good next additions
-would be:
+After installation, launch the Qt data browser with the console command:
 
-- loading a scan into a pandas DataFrame
-- combining scans
-- normalizing detector counts
-- exporting processed data
-- starting the GUI browser
+```bash
+tasvisan
+```
+
+It can also be started as a Python module:
+
+```bash
+python -m tasvisan
+```
+
+The GUI package requires the Qt dependencies declared in `pyproject.toml`
+(`QtPy` and `PySide6`) and a working Qt/OpenGL environment.
 
 ## Notes For Documentation Expansion
 

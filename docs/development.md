@@ -16,22 +16,25 @@ pip install -e .
 
 ## Documentation Workflow
 
-The documentation workflow is being introduced in stages:
+The documentation workflow uses MkDocs and mkdocstrings:
 
-1. create the `docs/` page structure
-2. configure Sphinx
-3. generate API stubs
-4. build HTML locally
+1. edit Markdown pages under `docs/`
+2. update the navigation in `mkdocs.yml` when adding pages
+3. document Python modules with mkdocstrings directives
+4. build or preview the site locally
 5. publish on GitHub Pages
 
-## Suggested Docs Build Commands
+## Build And Preview
 
-Once the documentation environment is ready, a typical local build flow is:
+Install the documentation dependencies and build the site:
 
 ```bash
 pip install -r docs/requirements-docs.txt
-python -m sphinx -b html docs docs/_build/html
+mkdocs build
 ```
+
+To preview changes while editing, run `mkdocs serve` and open the local address
+printed in the terminal.
 
 ## Recommended Developer Tasks
 
@@ -55,7 +58,7 @@ The initial docs dependency file is:
 
 ## GitHub Pages Deployment
 
-The repository now includes a GitHub Actions workflow for documentation
+The repository includes a GitHub Actions workflow for documentation
 deployment:
 
 - `.github/workflows/docs.yml`
@@ -63,7 +66,7 @@ deployment:
 It is designed to:
 
 1. install the documentation dependencies
-2. build the Sphinx HTML site
+2. build the MkDocs site
 3. upload the generated HTML artifact
 4. deploy the site using GitHub Pages
 

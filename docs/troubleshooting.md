@@ -2,77 +2,65 @@
 
 ## Documentation Build Issues
 
-## `myst_parser` Not Found
+### `mkdocs` Command Not Found
 
-If Sphinx reports that `myst_parser` cannot be imported, install the Markdown
-support package in your documentation environment:
-
-```bash
-pip install myst-parser
-```
-
-## `furo` Not Found
-
-If the configured theme is missing, install it:
+Install the documentation dependencies from the repository root:
 
 ```bash
-pip install furo
+pip install -r docs/requirements-docs.txt
 ```
 
-## `automodule` Import Errors
+### `mkdocs.yml` Not Found
 
-The API stub pages use `automodule`, which means Sphinx will import the actual
-Python modules while building the documentation.
-
-If the build fails while importing `tasvisan`, install the package and its
-runtime dependencies in the same environment:
+Run MkDocs from the repository root, where `mkdocs.yml` is located:
 
 ```bash
-pip install -e .
+mkdocs build
 ```
 
-## Missing Scientific Dependencies
+If running from another directory, pass the configuration file explicitly:
 
-If import errors mention packages such as these, install them in the docs build
+```bash
+mkdocs build --config-file path/to/TasVisAn/mkdocs.yml
+```
+
+### mkdocstrings Import Errors
+
+The API pages use mkdocstrings to import package modules and generate their
+reference documentation. Install the project and its dependencies in the same
 environment:
 
-- `numpy`
-- `pandas`
-- `matplotlib`
-- `scipy`
-- `lmfit`
-- `h5py`
-- `plotly`
-- `QtPy`
-- `PySide6`
-- `inspy-conv`
+```bash
+pip install -r docs/requirements-docs.txt
+```
+
+If import errors persist, check that the missing package is installed in the
+Python environment used to run MkDocs. Runtime dependencies include NumPy,
+pandas, Matplotlib, SciPy, lmfit, h5py, Plotly, QtPy, PySide6, and inspy-conv.
 
 ## GUI-Related Import Failures
 
-Because the package exposes GUI-related imports, documentation builds may fail
-if the Qt stack is missing.
+Because API docs import package modules, documentation builds may fail if
+runtime or Qt dependencies are missing. Reinstall the documentation
+dependencies, which include the project in editable mode:
 
-If the Sphinx build fails on GUI imports:
-
-1. install the missing GUI dependencies
-2. rerun the build
-3. only consider mocked imports later if the real environment becomes too heavy
+```bash
+pip install -r docs/requirements-docs.txt
+```
 
 ## Linux OpenGL Or Runtime Warnings
 
-The project README already contains Linux notes for cases where Qt or OpenGL
-warnings appear while launching the GUI.
-
-Those environment notes should be reused if the same issues appear during local
-testing.
+The README includes Linux notes for Qt or OpenGL warnings while launching the
+GUI. Those environment notes may help when the same warnings appear during
+local testing.
 
 ## Markdown Page Not Appearing
 
-If a page does not show up in the built HTML:
+If a page does not appear in the built site:
 
-1. check that it is included in a `toctree`
-2. check that the file extension is `.md`
-3. confirm that `myst_parser` is enabled in `docs/conf.py`
+1. check that it is included in `mkdocs.yml` under `nav`
+2. check that the page path is relative to the `docs/` directory
+3. verify that the Markdown file exists at that path
 
 ## Broken Relative Links
 
@@ -80,14 +68,11 @@ If a Markdown link does not resolve:
 
 1. confirm the target file exists in `docs/`
 2. use a relative path such as `quickstart.md`
-3. rebuild the site after fixing the link
+3. rebuild the site with `mkdocs build`
 
 ## First Build Recommendation
 
-For the first full documentation build, prefer a simple path:
+For a clean documentation build:
 
-1. install docs tooling
-2. install the package in editable mode
-3. run the Sphinx HTML build
-
-This is usually easier than trying to optimize imports too early.
+1. install docs tooling with `pip install -r docs/requirements-docs.txt`
+2. run `mkdocs build` from the repository root

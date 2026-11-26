@@ -24,22 +24,18 @@ The first version of this documentation focuses on:
 - API reference
 - GUI notes
 - development workflow
+- package version `0.2.1`
 
 ## Contents
 
-```{toctree}
-:maxdepth: 2
-:caption: User Guide
-
-installation
-quickstart
-instruments
-project_structure
-gui_notes
-troubleshooting
-development
-api/index
-```
+- [Installation](installation.md)
+- [Quickstart](quickstart.md)
+- [Instruments](instruments.md)
+- [Project Structure](project_structure.md)
+- [GUI Notes](gui_notes.md)
+- [Troubleshooting](troubleshooting.md)
+- [Development](development.md)
+- [API Reference](api/index.md)
 
 ## Package Summary
 
@@ -50,6 +46,5 @@ api/index
 
 ## Status
 
-This documentation site is being built incrementally. The current pages provide
-the initial structure needed for a Sphinx HTML build and will be expanded with
-generated API pages and richer user guides in the next steps.
+The documentation site is built with MkDocs. API pages are generated from the
+package source using mkdocstrings.

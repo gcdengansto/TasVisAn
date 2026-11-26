@@ -9,6 +9,7 @@ on:
       - "docs/**"
       - "src/**"
       - "pyproject.toml"
+      - "mkdocs.yml"
       - ".github/workflows/docs.yml"
   workflow_dispatch:
 
@@ -42,14 +43,14 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r docs/requirements-docs.txt
 
-      - name: Build Sphinx HTML
+      - name: Build MkDocs site
         run: |
-          python -m sphinx -b html docs docs/_build/html
+          mkdocs build
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: docs/_build/html
+          path: docs/_build/mkdocs
 
   deploy:
     environment:
